@@ -20,7 +20,7 @@ try:
 
         for line in new_lines:
             line = line.strip()
-            if line.startswith("REQ:"): #REQ:123123:йцуйцрал 
+            if line.startswith("REQ:"):
                 parts = line.split(":", 2) 
                 client_id = parts[1]
                 message = parts[2]
