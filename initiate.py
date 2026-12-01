@@ -1,6 +1,6 @@
 import os
 
-file = "/tmp/pipe.txt"
+file = "/home/vboxuser/pyscripts/new_pipe.txt"
 
 if not os.path.exists(file):
     open(file, 'w').close()

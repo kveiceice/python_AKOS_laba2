@@ -4,7 +4,7 @@ import time
 import os
 
 client_id = str(random.randint(1000, 9999)) 
-file = "/tmp/pipe.txt"
+file = "/home/vboxuser/pyscripts/new_pipe.txt"
 print(f"создан юзер с ID={client_id}")
 while True:
     print("введите сообщение - ", end='')
