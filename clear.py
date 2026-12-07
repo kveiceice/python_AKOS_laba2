@@ -1,4 +1,8 @@
-file = "/home/vboxuser/pyscripts/new_pipe.txt"
-with open(file, "w") as f:
-    print(f"Очищен сервер по пути {file}")
-    pass
+import os
+file = os.path.join(os.getcwd(), "new_pipe.txt")
+fd = os.open(file, os.O_RDWR)
+try:
+    os.ftruncate(fd, 0)
+    os.lseek(fd, 0, os.SEEK_SET)
+finally:
+    os.close(fd)

@@ -1,5 +1,5 @@
 import os
-file = "/home/vboxuser/pyscripts/new_pipe.txt"
+file = os.path.join(os.getcwd(), "new_pipe.txt")
 try:
     os.remove(file)
     print(f"удален файл дескриптор по пути {file}")
