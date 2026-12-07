@@ -2,9 +2,10 @@ import os
 
 file = os.path.join(os.getcwd(), "new_pipe.txt")
 
-if not os.path.exists(file):
-    flags = os.O_CREAT
+try:
+    flags = os.O_CREAT | os.O_EXCL
     fd = os.open('new_pipe.txt', flags)
     os.close(fd)
-else:
+    print(f"создан файл по пути {file}")
+except FileExistsError:
     print(f"файл по пути {file} уже создан")
