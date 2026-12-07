@@ -19,8 +19,6 @@ try:
         last_pos = os.lseek(fd, 0, os.SEEK_CUR)
         fcntl.flock(fd, fcntl.LOCK_UN)
         
-        
-        
         response = None
         while response is None:
             

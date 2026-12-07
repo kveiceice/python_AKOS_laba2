@@ -37,14 +37,12 @@ try:
                     else:
                         response = "error"
                 
-                    with open(file, 'a') as f:
-                        fcntl.flock(fd, fcntl.LOCK_EX)
-
-                        print(f"Сервер отправил сообщение клиенту {client_id} - {response}")
-                        mes = f"RESP:{client_id}:{response}\n".encode('utf-8')
-                        os.write(fd, mes)
-                        os.fsync(fd)
-                        fcntl.flock(fd, fcntl.LOCK_UN)
+                    fcntl.flock(fd, fcntl.LOCK_EX)
+                    print(f"Сервер отправил сообщение клиенту {client_id} - {response}")
+                    mes = f"RESP:{client_id}:{response}\n".encode('utf-8')
+                    os.write(fd, mes)
+                    os.fsync(fd)
+                    fcntl.flock(fd, fcntl.LOCK_UN)
 
         time.sleep(0.25)
 except KeyboardInterrupt:
